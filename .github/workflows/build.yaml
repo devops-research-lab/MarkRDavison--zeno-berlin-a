@@ -1,40 +1,40 @@
 name: build
-
-on: 
-  workflow_dispatch:
-  push:
-    branches: [ main, dev, 'dev/*', 'feature/*', 'rel/*' ]
-    paths-ignore:
-      - readme.md
-  pull_request:
-    types: [opened, synchronize, reopened]
-
 env:
   DOTNET_NOLOGO: true
   CI_BUILD: true
-
 jobs:
   build-dotnet:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout
-        uses: actions/checkout@v3
-        with: 
-          submodules: recursive
-          fetch-depth: 0
-          
-      - name: install web compiler
-        run: dotnet tool install Excubo.WebCompiler --global
-
-      - name: build web artifacts
-        working-directory: ./src
-        run: webcompiler ./web/mark.davison.berlin.web.ui/compilerconfig.json
-
-      - name: build
-        working-directory: ./src
-        run: dotnet build
-
-      - name: test
-        working-directory: ./src
-        run: dotnet test --filter "TestCategory!=UI"
-    
+    - name: checkout
+      uses: actions/checkout@v3
+      with:
+        submodules: recursive
+        fetch-depth: 0
+    - name: install web compiler
+      run: dotnet tool install Excubo.WebCompiler --global
+    - name: build web artifacts
+      working-directory: ./src
+      run: webcompiler ./web/mark.davison.berlin.web.ui/compilerconfig.json
+    - name: build
+      working-directory: ./src
+      run: dotnet build
+    - name: test
+      working-directory: ./src
+      run: dotnet test --filter "TestCategory!=UI"
+'on':
+  workflow_dispatch: null
+  push:
+    branches:
+    - main
+    - dev
+    - dev/*
+    - feature/*
+    - rel/*
+    paths-ignore:
+    - readme.md
+  pull_request:
+    types:
+    - opened
+    - synchronize
+    - reopened
